@@ -9,7 +9,12 @@ from app.core.security import settings
 from app.models.db_models import Base
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.resolved_database_url())
+# ConfigParser treats percent signs as interpolation markers. Database URLs
+# commonly contain percent-encoded credentials (for example, %40 for @).
+# Escape percent signs for Alembic's ConfigParser; SQLAlchemy receives the
+# original encoded URL when the option is read back.
+database_url = settings.resolved_database_url().replace("%", "%%")
+config.set_main_option("sqlalchemy.url", database_url)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
