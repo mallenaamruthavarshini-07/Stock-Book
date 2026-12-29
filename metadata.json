@@ -1,0 +1,6 @@
+{
+  "name": "MY STOCK BOOK",
+  "description": "Offline-first native Android inventory management with FastAPI + PostgreSQL sync, barcode scanning, reports, English/Telugu languages, and Peach/Orange Light & Dark themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

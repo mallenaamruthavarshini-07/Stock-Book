@@ -1,0 +1,68 @@
+# Android / Gradle build outputs
+*.iml
+.gradle/
+.kotlin/
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+.build-outputs/
+.android-preview/
+
+# IDE & OS files
+/.idea/caches/
+/.idea/libraries/
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+Thumbs.db
+
+# Local configuration & secrets (NEVER commit)
+local.properties
+/local.properties
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+google-services.json
+**/google-services.json
+
+# Signing keys & keystores (NEVER commit)
+*.jks
+*.keystore
+*.keystore.base64
+debug.keystore
+debug.keystore.base64
+*.p12
+*.pem
+*.key
+signing.properties
+
+# Build artifacts & APKs (host signed release APKs on GitHub Releases, never in Git)
+*.apk
+*.aab
+*.ap_
+*.dex
+MY_STOCK_BOOK.apk
+
+# Backend Python / local databases
+backend/.venv/
+backend/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# AI Studio internal workspace metadata
+.aistudio/

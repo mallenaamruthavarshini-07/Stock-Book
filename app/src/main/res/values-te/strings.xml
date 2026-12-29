@@ -1,0 +1,297 @@
+<resources>
+    <string name="app_name">My Stock Book</string>
+    <string name="brand_title_display">మై స్టాక్ బుక్</string>
+    <string name="dedication_primary">With lots of love, అమ్మ</string>
+    <string name="dedication_secondary">With lots of love, Amma</string>
+    <string name="welcome_heading">స్వాగతం</string>
+    <string name="welcome_sub_heading">మీ వ్యక్తిగత స్టాక్ పుస్తకం</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_my_stocks">నా సరుకులు</string>
+    <string name="nav_sales">అమ్మకాలు</string>
+    <string name="nav_my_sales">నా అమ్మకాలు</string>
+    <string name="nav_dashboard">డాష్‌బోర్డ్</string>
+    <string name="nav_reports">నివేదికలు</string>
+    <string name="nav_settings">సెట్టింగులు</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">సేవ్</string>
+    <string name="action_cancel">రద్దు</string>
+    <string name="action_delete">తొలగించు</string>
+    <string name="action_edit">మార్చు</string>
+    <string name="action_add">జోడించు</string>
+    <string name="action_search">సరుకులను వెతకండి...</string>
+    <string name="action_confirm">నిర్ధారించు</string>
+    <string name="action_retry">మళ్లీ ప్రయత్నించు</string>
+    <string name="action_sync_now">సింక్ చేయండి</string>
+    <string name="action_continue">కొనసాగించు</string>
+    <string name="action_back">వెనుకకు</string>
+    <string name="action_import">దిగుమతి</string>
+    <string name="action_close">మూసివేయి</string>
+    <string name="action_increase">పెంచు</string>
+    <string name="action_decrease">తగ్గించు</string>
+    <string name="common_toggle_theme">థీమ్ మార్చండి</string>
+    <string name="common_toggle_pin">పిన్ చూపు / దాచు</string>
+    <string name="common_notes">గమనికలు (ఐచ్ఛికం)</string>
+    <string name="common_all">అన్నీ</string>
+    <string name="common_today">ఈ రోజు</string>
+    <string name="common_history">చరిత్ర</string>
+    <string name="common_clear">క్లియర్</string>
+    <string name="common_filter_date">తేదీ వారీగా</string>
+    <string name="common_filter_year">సంవత్సరం వారీగా</string>
+    <string name="common_pick_date">తేదీ ఎంచుకోండి</string>
+    <string name="common_total">మొత్తం</string>
+
+    <!-- Status Pills -->
+    <string name="status_synced">సింక్ అయింది</string>
+    <string name="status_pending">వేచి ఉంది</string>
+    <string name="status_syncing">సింక్ అవుతోంది...</string>
+    <string name="status_offline">ఆఫ్‌లైన్</string>
+    <string name="status_conflict">విభేదం</string>
+    <string name="status_retry">మళ్లీ ప్రయత్నించు</string>
+    <string name="status_failed">విఫలమైంది</string>
+
+    <!-- Auth (Name + Personal PIN only) -->
+    <string name="auth_your_name">మీ పేరు</string>
+    <string name="auth_personal_pin">వ్యక్తిగత పిన్</string>
+    <string name="auth_forgot_pin">పిన్ మర్చిపోయారా?</string>
+    <string name="auth_reset_pin_title">వ్యక్తిగత పిన్ మార్చండి</string>
+    <string name="auth_reset_pin_body">మీ పేరు నమోదు చేసి కొత్త 4–8 అంకెల పిన్ సెట్ చేయండి.</string>
+    <string name="auth_new_pin">కొత్త పిన్</string>
+    <string name="auth_reset_pin_action">పిన్ మార్చు</string>
+    <string name="auth_saved_accounts">సేవ్ చేసిన ఖాతాలు</string>
+    <string name="auth_switch_account">ఖాతా మార్చండి</string>
+    <string name="auth_logout">లాగ్ అవుట్</string>
+
+    <!-- My Stocks -->
+    <string name="stocks_title">నా సరుకులు</string>
+    <string name="stocks_subtitle">ప్రధాన ఉత్పత్తులు &amp; ఉప ఉత్పత్తుల నిల్వలు</string>
+    <string name="stocks_empty_title">ఇంకా సరుకులు జోడించలేదు</string>
+    <string name="stocks_empty_body">మొదటి ఉత్పత్తి మరియు ఉప ఉత్పత్తిని జోడించడానికి + నొక్కండి.</string>
+    <string name="stocks_add_main">ఉత్పత్తి జోడించు</string>
+    <string name="stocks_edit_main">ఉత్పత్తి మార్చు</string>
+    <string name="stocks_main_name">ఉత్పత్తి పేరు</string>
+    <string name="stocks_main_total">మొత్తం నిల్వ: %1$s</string>
+    <string name="stocks_add_sub">ఉప ఉత్పత్తి జోడించు</string>
+    <string name="stocks_edit_sub">ఉప ఉత్పత్తి మార్చు</string>
+    <string name="stocks_sub_name">ఉప ఉత్పత్తి పేరు</string>
+    <string name="stocks_sub_empty">ఇంకా ఉప ఉత్పత్తులు లేవు. బరువు &amp; పరిమాణం జోడించండి.</string>
+    <string name="stocks_weight">బరువు</string>
+    <string name="stocks_weight_g">గ్రాములు (g)</string>
+    <string name="stocks_weight_kg">కిలోలు (kg)</string>
+    <string name="stocks_qty">పరిమాణం</string>
+    <string name="stocks_qty_available">అందుబాటులో</string>
+    <string name="stocks_new_stock">కొత్త స్టాక్</string>
+    <string name="stocks_old_stock">పాత స్టాక్</string>
+    <string name="stocks_continue_old">పాత స్టాక్ కొనసాగించు</string>
+    <string name="stocks_add_new_title">కొత్త స్టాక్ జోడించు</string>
+    <string name="stocks_add_new_hint">ఇప్పటికే ఉన్న నిల్వకు జత చేస్తుంది (చెరిపివేయదు).</string>
+    <string name="stocks_continue_old_title">పాత స్టాక్‌తో కొనసాగండి</string>
+    <string name="stocks_continue_old_hint">ఇప్పటి నిల్వ &amp; చరిత్రను అలాగే ఉంచుతుంది. అదనపు పరిమాణం కలపవచ్చు.</string>
+    <string name="stocks_delete_main_title">ఉత్పత్తిని తొలగించాలా?</string>
+    <string name="stocks_delete_main_body">%1$s మరియు దాని ఉప ఉత్పత్తులు తొలగించబడతాయి.</string>
+    <string name="stocks_stock_in_history">స్టాక్-ఇన్ చరిత్ర</string>
+    <string name="stocks_no_history">ఇంకా స్టాక్-ఇన్ రికార్డులు లేవు.</string>
+    <string name="stocks_before_after">ముందు: %1$s → తర్వాత: %2$s</string>
+    <string name="stocks_type_new">కొత్త స్టాక్</string>
+    <string name="stocks_type_old">పాత స్టాక్</string>
+    <string name="stocks_type_sale">అమ్మకం</string>
+    <string name="stocks_type_sale_edit">అమ్మకం మార్పు</string>
+    <string name="stocks_type_sale_cancel">అమ్మకం రద్దు</string>
+    <string name="stocks_type_in">స్టాక్ ఇన్</string>
+    <string name="stocks_type_out">స్టాక్ అవుట్</string>
+    <string name="stocks_type_adjust">సర్దుబాటు</string>
+    <string name="stocks_select_main">ప్రధాన ఉత్పత్తిని ఎంచుకోండి</string>
+    <string name="stocks_select_sub">ఉప ఉత్పత్తిని ఎంచుకోండి</string>
+    <string name="stocks_no_products_first">ముందుగా ప్రధాన ఉత్పత్తి మరియు ఉప ఉత్పత్తిని జోడించండి.</string>
+    <string name="stocks_old_plus_new">పాత + కొత్త మొత్తం</string>
+    <string name="stocks_total_sold">మొత్తం అమ్మినవి</string>
+    <string name="stocks_remaining">మిగిలిన నిల్వ</string>
+    <string name="stocks_add_new_cta">కొత్త స్టాక్ జోడించు</string>
+    <string name="stocks_add_new_cta_sub">ఉత్పత్తి &amp; ఉప ఉత్పత్తి ఎంచుకుని స్టాక్ జోడించండి</string>
+    <string name="stocks_weight_optional">బరువు (ఐచ్ఛిక మార్పు)</string>
+    <string name="stocks_history_full">పూర్తి లావాదేవీల చరిత్ర</string>
+
+    <!-- Sales -->
+    <string name="sales_title">అమ్మకాలు</string>
+    <string name="sales_subtitle">అమ్మిన పరిమాణం నమోదు చేసి + నొక్కండి</string>
+    <string name="sales_empty_title">ఉప ఉత్పత్తులు అందుబాటులో లేవు</string>
+    <string name="sales_empty_body">అమ్మకాలు నమోదు చేయడానికి నా సరుకులలో ఉత్పత్తులను జోడించండి.</string>
+    <string name="sales_qty_sold">అమ్మిన సంఖ్య</string>
+    <string name="sales_today_badge">ఈ రోజు అమ్మకాలు</string>
+    <string name="sales_record_plus">అమ్మకం నమోదు (+)</string>
+    <string name="sales_out_of_stock">నిల్వ అయిపోయింది</string>
+
+    <!-- My Sales -->
+    <string name="my_sales_title">నా అమ్మకాలు</string>
+    <string name="my_sales_subtitle">పూర్తి అమ్మకాల చరిత్ర &amp; ఫిల్టర్లు</string>
+    <string name="my_sales_empty_title">ఇంకా అమ్మకాలు నమోదు కాలేదు</string>
+    <string name="my_sales_empty_body">నమోదు చేసిన అమ్మకాలు తేదీ &amp; సమయంతో ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="my_sales_daily_total">రోజువారీ మొత్తం</string>
+    <string name="my_sales_product_wise">ఉత్పత్తి వారీ అమ్మకాలు</string>
+    <string name="my_sales_edit_title">అమ్మకం పరిమాణం మార్చు</string>
+    <string name="my_sales_cancel_title">అమ్మకం రద్దు చేయాలా?</string>
+    <string name="my_sales_cancel_body">అమ్మిన పరిమాణం మళ్లీ స్టాక్‌కు తిరిగి జమ అవుతుంది.</string>
+    <string name="my_sales_sold_qty">అమ్మినవి: %1$s</string>
+    <string name="my_sales_no_match">ఎంచుకున్న ఫిల్టర్‌కు అమ్మకాలు లేవు.</string>
+    <string name="my_sales_selected_date">తేదీ: %1$s</string>
+    <string name="my_sales_selected_year">సంవత్సరం: %1$s</string>
+
+    <!-- Dashboard -->
+    <string name="dash_greeting">శుభాభినందనలు,</string>
+    <string name="dash_total_stock">మొత్తం స్టాక్</string>
+    <string name="dash_total_sales">మొత్తం అమ్మకాలు</string>
+    <string name="dash_today_sales">ఈ రోజు అమ్మకాలు</string>
+    <string name="dash_old_stock">పాత స్టాక్</string>
+    <string name="dash_daily_graph">రోజువారీ అమ్మకాలు (7 రోజులు)</string>
+    <string name="dash_product_graph">ఉత్పత్తి వారీ అమ్మకాలు</string>
+    <string name="dash_most_sold">ఎక్కువగా అమ్ముడైన ఉత్పత్తి</string>
+    <string name="dash_no_sales_data">చూపడానికి ఇంకా అమ్మకాలు లేవు.</string>
+    <string name="dash_trend_title">అమ్మకాలు &amp; స్టాక్ ధోరణి</string>
+    <string name="chart_in">కొత్త స్టాక్</string>
+    <string name="chart_out">అమ్మకాలు</string>
+    <string name="dash_recent_activity">ఇటీవలి కార్యకలాపాలు</string>
+    <string name="dash_empty_activity">స్టాక్ లేదా అమ్మకం నమోదు చేసిన తర్వాత ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="dash_total_products">మొత్తం ఉత్పత్తులు</string>
+    <string name="dash_total_subproducts">మొత్తం ఉప ఉత్పత్తులు</string>
+    <string name="dash_today_new_stock">ఈ రోజు కొత్త స్టాక్</string>
+    <string name="dash_total_new_stock">మొత్తం కొత్త స్టాక్</string>
+    <string name="dash_total_old_new">పాత + కొత్త స్టాక్</string>
+    <string name="dash_sub_breakdown">ఉప ఉత్పత్తుల నిల్వ వివరాలు</string>
+    <string name="dash_open_reports">నివేదికలు చూడండి</string>
+
+    <!-- Reports Page -->
+    <string name="reports_title">నివేదికలు</string>
+    <string name="reports_subtitle">డేటాబేస్ నుండి ప్రత్యక్ష అమ్మకాలు &amp; నిల్వ గ్రాఫ్‌లు</string>
+    <string name="reports_today_sales_title">ఈ రోజు అమ్మకాల నివేదిక</string>
+    <string name="reports_date_sales_title">తేదీ వారీ అమ్మకాల నివేదిక</string>
+    <string name="reports_product_graph_title">ఉత్పత్తి వారీ అమ్మకాల గ్రాఫ్</string>
+    <string name="reports_subproduct_graph_title">ఉప ఉత్పత్తి వారీ అమ్మకాల గ్రాఫ్</string>
+    <string name="reports_stock_report_title">నిల్వ నివేదిక</string>
+    <string name="reports_daily_sales_graph">రోజువారీ అమ్మకాల గ్రాఫ్ (7 రోజులు)</string>
+    <string name="reports_units_sold">అమ్మినవి: %1$s</string>
+    <string name="reports_no_sales_on_date">ఈ తేదీన అమ్మకాలు నమోదు కాలేదు.</string>
+    <string name="reports_no_stock_data">ఇంకా స్టాక్ రికార్డులు లేవు.</string>
+    <string name="reports_grouped_summary">ఉత్పత్తి &amp; ఉప ఉత్పత్తి వారీ వివరాలు</string>
+
+    <!-- Sync & Conflicts -->
+    <string name="sync_title">క్లౌడ్ సింక్</string>
+    <string name="sync_pending_ops">వేచి ఉన్న పనులు</string>
+    <string name="sync_conflicts">విభేదాలు</string>
+    <string name="sync_keep_local">స్థానికంగా ఉంచు</string>
+    <string name="sync_use_server">సర్వర్ డేటా వాడు</string>
+    <string name="sync_no_conflicts">అన్ని రికార్డులు విభేదాలు లేకుండా సురక్షితంగా ఉన్నాయి.</string>
+    <string name="sync_local_mode_note">ఆఫ్‌లైన్ మోడ్ నడుస్తోంది. క్లౌడ్ సింక్ కోసం సెట్టింగులలో సర్వర్ URL నమోదు చేయండి.</string>
+    <string name="sync_cloud_endpoint">సర్వర్: %1$s</string>
+    <string name="sync_version_compare">స్థానిక v%1$d • సర్వర్ v%2$d</string>
+    <string name="sync_local_label">స్థానికం: %1$s</string>
+    <string name="sync_server_label">సర్వర్: %1$s</string>
+    <string name="sync_retries_label">ప్రయత్నాలు: %1$d</string>
+    <string name="sync_op_create">కొత్తది</string>
+    <string name="sync_op_update">మార్పు</string>
+    <string name="sync_op_delete">తొలగింపు</string>
+    <string name="sync_entity_product">ఉత్పత్తి</string>
+    <string name="sync_entity_sub_product">ఉప ఉత్పత్తి</string>
+    <string name="sync_entity_category">వర్గం</string>
+    <string name="sync_entity_supplier">సరఫరాదారు</string>
+    <string name="sync_entity_movement">కదలిక</string>
+    <string name="sync_entity_sale">అమ్మకం</string>
+    <string name="sync_entity_sale_item">అమ్మిన వస్తువు</string>
+    <string name="msg_auth_rate_limited">చాలా సార్లు తప్పు పిన్ నమోదు అయింది. దయచేసి కొంతసేపు ఆగి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="msg_cloud_linked_syncing">క్లౌడ్ ఖాతా కనెక్ట్ అయింది. మీ స్టాక్ సింక్ అవుతోంది...</string>
+
+    <!-- Data Transfer -->
+    <string name="data_tools_title">బ్యాకప్ &amp; దిగుమతి / ఎగుమతి</string>
+    <string name="data_csv_export">CSV ఎగుమతి</string>
+    <string name="data_csv_import">CSV దిగుమతి</string>
+    <string name="data_json_backup">JSON బ్యాకప్</string>
+    <string name="data_json_restore">JSON పునరుద్ధరణ</string>
+    <string name="csv_preview_title">CSV దిగుమతి ముందస్తు చూపు</string>
+    <string name="csv_preview_ready">దిగుమతికి సిద్ధం: %1$d</string>
+    <string name="csv_preview_skipped">వదిలివేసిన నకళ్లు: %1$d</string>
+    <string name="csv_preview_errors">లోపాలు: %1$d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">సెట్టింగులు</string>
+    <string name="settings_appearance">రూపం &amp; యానిమేషన్లు</string>
+    <string name="settings_theme">థీమ్</string>
+    <string name="theme_light">లైట్</string>
+    <string name="theme_dark">డార్క్</string>
+    <string name="theme_system">సిస్టమ్</string>
+    <string name="settings_ambience">యానిమేషన్లు (సీతాకోకచిలుకలు &amp; మెరుపులు)</string>
+    <string name="ambience_full">పూర్తి</string>
+    <string name="ambience_subtle">తక్కువ</string>
+    <string name="ambience_off">ఆఫ్</string>
+    <string name="settings_auto_sync">ఆటోమేటిక్ క్లౌడ్ సింక్</string>
+    <string name="settings_server">క్లౌడ్ సర్వర్ URL</string>
+    <string name="settings_server_placeholder">https://your-server.onrender.com</string>
+    <string name="settings_test_connection">కనెక్షన్ పరీక్షించు</string>
+    <string name="settings_account">ఖాతా &amp; గోప్యత</string>
+    <string name="settings_delete_account">ఖాతా తొలగించు</string>
+    <string name="settings_delete_account_body">ఈ పరికరంలో %1$s కు చెందిన అన్ని స్థానిక రికార్డులను తొలగిస్తుంది.</string>
+
+    <!-- Alerts -->
+    <string name="alerts_title">తక్కువ నిల్వ హెచ్చరికలు</string>
+    <string name="alerts_empty">అన్ని సరుకులు సరిపడా ఉన్నాయి.</string>
+    <string name="alerts_ack">అంగీకరించు</string>
+    <string name="alerts_qty_meta">నిల్వ: %1$s / హెచ్చరిక స్థాయి: %2$s</string>
+
+    <!-- Messages & Errors -->
+    <string name="msg_welcome_amma">స్వాగతం, %1$s! ఎంతో ప్రేమతో, అమ్మ</string>
+    <string name="msg_pin_reset_success">%1$s కోసం పిన్ మార్చబడింది.</string>
+    <string name="msg_account_deleted">ఖాతా తొలగించబడింది.</string>
+    <string name="msg_product_saved">%1$s సేవ్ చేయబడింది.</string>
+    <string name="msg_product_removed">ఉత్పత్తి తొలగించబడింది.</string>
+    <string name="msg_subproduct_saved">%1$s సేవ్ చేయబడింది.</string>
+    <string name="msg_subproduct_removed">ఉప ఉత్పత్తి తొలగించబడింది.</string>
+    <string name="msg_new_stock_added">కొత్త స్టాక్ జోడించబడింది: %1$s</string>
+    <string name="msg_old_stock_continued">పాత స్టాక్ నిల్వ భద్రపరచబడింది: %1$s</string>
+    <string name="msg_sale_recorded">అమ్మకం నమోదు అయింది: %1$s</string>
+    <string name="msg_sale_updated">అమ్మకం నవీకరించబడింది.</string>
+    <string name="msg_sale_cancelled">అమ్మకం రద్దు చేసి స్టాక్ పునరుద్ధరించబడింది.</string>
+    <string name="msg_server_url_updated">సర్వర్ URL నవీకరించబడింది.</string>
+    <string name="msg_server_url_invalid">రిమోట్ సర్వర్లకు https:// వాడండి (localhost/10.0.2.2 కోసం మాత్రమే http://).</string>
+    <string name="msg_connected_server">సర్వర్ v%1$s తో కనెక్ట్ అయింది</string>
+    <string name="msg_connection_failed">కనెక్షన్ విఫలమైంది: %1$s</string>
+    <string name="msg_server_http_error">సర్వర్ HTTP %1$d లోపం పంపింది</string>
+    <string name="msg_sync_success">సింక్ అయింది: ↑%1$d ↓%2$d</string>
+    <string name="msg_sync_success_conflicts">సింక్ అయింది: ↑%1$d ↓%2$d • %3$d విభేదాలు</string>
+    <string name="msg_sync_skipped_no_user">సక్రియ ఖాతా లేదు</string>
+    <string name="msg_sync_skipped_offline_mode">ఆఫ్‌లైన్ మోడ్ (సర్వర్ URL ఇవ్వలేదు)</string>
+    <string name="msg_sync_skipped_no_internet">ఇంటర్నెట్ కనెక్షన్ లేదు</string>
+    <string name="msg_sync_skipped_no_token">క్లౌడ్ లాగిన్ టోకెన్ సెట్ చేయలేదు</string>
+    <string name="msg_sync_invalid_url">చెల్లని సర్వర్ URL</string>
+    <string name="msg_sync_push_failed">సింక్ విఫలమైంది (HTTP %1$d)</string>
+    <string name="msg_sync_failed">సింక్ విఫలమైంది</string>
+    <string name="msg_conflict_resolved">విభేదం పరిష్కరించబడింది (%1$s).</string>
+    <string name="msg_csv_exported">CSV ఎగుమతి చేయబడింది.</string>
+    <string name="msg_csv_imported">%1$d ఉత్పత్తులు దిగుమతి చేయబడ్డాయి.</string>
+    <string name="msg_export_failed">ఎగుమతి విఫలమైంది: %1$s</string>
+    <string name="msg_import_read_failed">దిగుమతి చదవడం విఫలమైంది: %1$s</string>
+    <string name="msg_json_saved">JSON బ్యాకప్ సేవ్ చేయబడింది.</string>
+    <string name="msg_backup_failed">బ్యాకప్ విఫలమైంది: %1$s</string>
+    <string name="msg_restore_read_failed">పునరుద్ధరణ చదవడం విఫలమైంది: %1$s</string>
+    <string name="msg_restored_summary">%1$d ఉత్పత్తులు &amp; %2$d రికార్డులు పునరుద్ధరించబడ్డాయి.</string>
+    <string name="msg_restore_failed">పునరుద్ధరణ విఫలమైంది: %1$s</string>
+    <string name="msg_continue_failed">కొనసాగించలేకపోయాము.</string>
+    <string name="msg_save_failed">సేవ్ చేయలేకపోయాము.</string>
+    <string name="msg_sale_failed">అమ్మకం విఫలమైంది.</string>
+
+    <!-- Validation Errors -->
+    <string name="err_name_required">దయచేసి మీ పేరు నమోదు చేయండి (కనీసం 2 అక్షరాలు).</string>
+    <string name="err_pin_invalid">వ్యక్తిగత పిన్ నమోదు చేయండి (కనీసం 4 అంకెలు).</string>
+    <string name="err_pin_incorrect">%1$s కోసం తప్పు పిన్ నమోదు చేయబడింది.</string>
+    <string name="err_profile_not_found">ఆ పేరుతో సేవ్ చేసిన ఖాతా కనుగొనబడలేదు.</string>
+    <string name="err_product_name_required">ప్రధాన ఉత్పత్తి పేరు తప్పనిసరి.</string>
+    <string name="err_subproduct_name_required">ఉప ఉత్పత్తి పేరు తప్పనిసరి.</string>
+    <string name="err_weight_invalid">బరువు రుణాత్మకంగా ఉండకూడదు.</string>
+    <string name="err_qty_negative">పరిమాణం రుణాత్మకంగా ఉండకూడదు.</string>
+    <string name="err_qty_zero">పరిమాణం సున్నా కంటే ఎక్కువ ఉండాలి.</string>
+    <string name="err_product_not_found">వివరం కనుగొనబడలేదు.</string>
+    <string name="err_insufficient_stock">తగినంత నిల్వ లేదు (%1$s %2$s మాత్రమే ఉంది).</string>
+    <string name="csv_err_empty">CSV ఫైల్‌లో డేటా వరుసలు లేవు.</string>
+    <string name="csv_err_missing_columns">వరుస %1$d: తప్పనిసరి ఉత్పత్తి పేరు లేదు.</string>
+    <string name="csv_err_blank_fields">వరుస %1$d: ఉత్పత్తి పేరు ఖాళీగా ఉండకూడదు.</string>
+    <string name="backup_err_version">మద్దతు లేని బ్యాకప్ వెర్షన్: %1$d</string>
+    <string name="backup_err_checksum">బ్యాకప్ భద్రతా తనిఖీ విఫలమైంది (ఫైల్ మార్చబడింది లేదా దెబ్బతింది).</string>
+</resources>
