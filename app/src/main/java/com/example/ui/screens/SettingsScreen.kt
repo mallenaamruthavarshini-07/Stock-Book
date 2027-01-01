@@ -83,6 +83,7 @@ fun SettingsScreen(
     pendingCount: Int,
     conflictCount: Int,
     onSetTheme: (AppThemeMode) -> Unit,
+    onSetLanguage: (String) -> Unit,
     onSetAmbience: (AmbienceMode) -> Unit,
     onSetAutoSync: (Boolean) -> Unit,
     onSaveServerUrl: (String) -> Unit,
@@ -203,6 +204,14 @@ fun SettingsScreen(
                 PremiumCard(modifier = Modifier.fillMaxWidth(), contentPadding = 16.dp) {
                     BiText(R.string.settings_appearance, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                     Spacer(Modifier.height(10.dp))
+                    BiText(R.string.settings_language, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected = settings.languageCode == "te", onClick = { onSetLanguage("te") }, label = { Text("తెలుగు") })
+                        FilterChip(selected = settings.languageCode == "en", onClick = { onSetLanguage("en") }, label = { Text("English") })
+                        FilterChip(selected = settings.languageCode == "bi", onClick = { onSetLanguage("bi") }, label = { Text("తెలుగు + English") })
+                    }
+                    Spacer(Modifier.height(12.dp))
                     BiText(R.string.settings_theme, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
