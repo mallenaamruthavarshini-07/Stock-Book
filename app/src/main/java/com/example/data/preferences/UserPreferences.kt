@@ -21,7 +21,7 @@ private val Context.stockBookDataStore: DataStore<Preferences> by preferencesDat
 data class UserSettings(
     val activeUserId: String? = null,
     val themeMode: AppThemeMode = AppThemeMode.SYSTEM,
-    val languageCode: String = "te", // "te" (default) or "en"
+    val languageCode: String = "bi", // "te", "en", or "bi"
     val ambienceMode: AmbienceMode = AmbienceMode.SUBTLE,
     val currencySymbol: String = "₹",
     val currencyCode: String = "INR",
@@ -58,7 +58,7 @@ class UserPreferences(private val context: Context) {
         UserSettings(
             activeUserId = activeUid,
             themeMode = AppThemeMode.fromKey(prefs[Keys.THEME_MODE]),
-            languageCode = prefs[Keys.LANGUAGE] ?: "te",
+            languageCode = prefs[Keys.LANGUAGE] ?: "bi",
             ambienceMode = AmbienceMode.fromKey(prefs[Keys.AMBIENCE]),
             currencySymbol = prefs[Keys.CURRENCY_SYMBOL] ?: "₹",
             currencyCode = prefs[Keys.CURRENCY_CODE] ?: "INR",
