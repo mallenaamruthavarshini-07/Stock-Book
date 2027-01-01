@@ -116,7 +116,6 @@ fun AuthScreen(
     busy: Boolean,
     errorPair: BiPair?,
     onContinueWithPin: (name: String, pin: String) -> Unit,
-    onResetPin: (name: String, newPin: String) -> Unit,
     onSelectSavedUser: (String) -> Unit,
     onToggleTheme: () -> Unit,
     onClearError: () -> Unit
@@ -126,7 +125,7 @@ fun AuthScreen(
     var showPin by remember { mutableStateOf(false) }
     var nameFocused by remember { mutableStateOf(false) }
     var pinFocused by remember { mutableStateOf(false) }
-    var showResetPinDialog by remember { mutableStateOf(false) }
+    var showPinWarning by remember { mutableStateOf(true) }
 
     var headerVisible by remember { mutableStateOf(false) }
     var formVisible by remember { mutableStateOf(false) }
@@ -350,20 +349,6 @@ fun AuthScreen(
                         )
                     }
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
-                    ) {
-                        TextButton(onClick = { showResetPinDialog = true; onClearError() }) {
-                            BiText(
-                                R.string.auth_forgot_pin,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (extras.isDark) BrandLightOrange else BrandDarkOrange,
-                                horizontalAlignment = Alignment.End
-                            )
-                        }
-                    }
-
                     if (errorPair != null) {
                         Spacer(Modifier.height(4.dp))
                         BiPairText(
@@ -441,55 +426,34 @@ fun AuthScreen(
         }
     }
 
-    if (showResetPinDialog) {
-        var resetName by remember { mutableStateOf(name) }
-        var newPin by remember { mutableStateOf("") }
+    if (showPinWarning) {
         AlertDialog(
-            onDismissRequest = {
-                focusManager.clearFocus(force = true)
-                keyboardController?.hide()
-                showResetPinDialog = false
+            onDismissRequest = { },
+            title = {
+                BiPairText(
+                    telugu = "పిన్ మర్చిపోతే ఖాతాను తిరిగి పొందలేరు",
+                    english = "Important: PIN recovery is not available",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                )
             },
-            title = { BiText(R.string.auth_reset_pin_title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    BiText(R.string.auth_reset_pin_body, style = MaterialTheme.typography.bodySmall, maxLines = 3)
-                    OutlinedTextField(
-                        value = resetName,
-                        onValueChange = { resetName = it },
-                        label = { BiText(R.string.auth_your_name, style = MaterialTheme.typography.labelMedium) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    OutlinedTextField(
-                        value = newPin,
-                        onValueChange = { raw -> if (raw.length <= 8 && raw.all { it.isDigit() }) newPin = raw },
-                        label = { BiText(R.string.auth_new_pin, style = MaterialTheme.typography.labelMedium) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        visualTransformation = PasswordVisualTransformation(),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+                BiPairText(
+                    telugu = "మీ వ్యక్తిగత పిన్‌ను గుర్తుంచుకోండి, సురక్షితంగా ఉంచండి. పిన్ మర్చిపోతే మళ్లీ సైన్ ఇన్ చేయలేకపోవచ్చు. మీ క్లౌడ్ డేటా ఆటోమేటిక్‌గా తొలగించబడదు.",
+                    english = "If you forget your PIN, you cannot recover your account or sign in again. Your cloud data is not automatically deleted.",
+                    style = MaterialTheme.typography.bodySmall
+                )
             },
             confirmButton = {
-                Button(
-                    onClick = {
-                        focusManager.clearFocus(force = true)
-                        keyboardController?.hide()
-                        onResetPin(resetName, newPin)
-                        showResetPinDialog = false
-                    }
-                ) { BiButtonText(R.string.auth_reset_pin_action, color = MaterialTheme.colorScheme.onPrimary) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetPinDialog = false }) {
-                    BiButtonText(R.string.action_cancel)
+                Button(onClick = { showPinWarning = false }) {
+                    BiButtonText(
+                        R.string.auth_pin_warning_confirm,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
                 }
             }
         )
     }
-}
+}}
 
 @Composable
 private fun SequentialWelcomeWord(
