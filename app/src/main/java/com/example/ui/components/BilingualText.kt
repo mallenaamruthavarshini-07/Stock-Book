@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,6 +23,8 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.theme.DisplayFontFamily
 import com.example.ui.theme.TeluguFontFamily
 import java.util.Locale
+
+val LocalAppLanguage = staticCompositionLocalOf { "bi" }
 
 data class BiPair(val te: String, val en: String) {
     fun combined(): String = "$te\n$en"
@@ -94,6 +97,7 @@ fun BiText(
     overflow: TextOverflow = TextOverflow.Ellipsis
 ) {
     val pair = rememberBiPair(resId, *args)
+    val language = LocalAppLanguage.current
     val baseSize = if (style.fontSize.value.isNaN()) 14.sp else style.fontSize
     val enStyle = englishStyle ?: style.copy(
         fontFamily = DisplayFontFamily,
@@ -112,22 +116,8 @@ fun BiText(
     }
 
     Column(modifier = modifier, horizontalAlignment = horizontalAlignment) {
-        Text(
-            text = pair.te,
-            style = teStyle,
-            color = color,
-            textAlign = textAlign,
-            maxLines = maxLines,
-            overflow = overflow
-        )
-        Text(
-            text = pair.en,
-            style = enStyle,
-            color = resolvedEnColor,
-            textAlign = textAlign,
-            maxLines = maxLines,
-            overflow = overflow
-        )
+        if (language != "en") Text(text = pair.te, style = teStyle, color = color, textAlign = textAlign, maxLines = maxLines, overflow = overflow)
+        if (language != "te") Text(text = pair.en, style = enStyle, color = resolvedEnColor, textAlign = textAlign, maxLines = maxLines, overflow = overflow)
     }
 }
 
@@ -138,32 +128,18 @@ fun BiButtonText(
     color: Color = Color.Unspecified
 ) {
     val pair = rememberBiPair(resId, *args)
+    val language = LocalAppLanguage.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
+        if (language != "en") Text(
             text = pair.te,
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontFamily = TeluguFontFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 12.sp,
-                lineHeight = 14.sp
-            ),
-            color = color,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.labelMedium.copy(fontFamily = TeluguFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 14.sp),
+            color = color, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center
         )
-        Text(
+        if (language != "te") Text(
             text = pair.en,
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontFamily = DisplayFontFamily,
-                fontWeight = FontWeight.Medium,
-                fontSize = 10.sp,
-                lineHeight = 11.sp
-            ),
+            style = MaterialTheme.typography.labelSmall.copy(fontFamily = DisplayFontFamily, fontWeight = FontWeight.Medium, fontSize = 10.sp, lineHeight = 11.sp),
             color = if (color != Color.Unspecified) color.copy(alpha = 0.88f) else color,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center
+            maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center
         )
     }
 }
@@ -171,30 +147,17 @@ fun BiButtonText(
 @Composable
 fun BiNavLabel(@StringRes resId: Int) {
     val pair = rememberBiPair(resId)
+    val language = LocalAppLanguage.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
+        if (language != "en") Text(
             text = pair.te,
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontFamily = TeluguFontFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 9.5.sp,
-                lineHeight = 11.sp
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.labelSmall.copy(fontFamily = TeluguFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 9.5.sp, lineHeight = 11.sp),
+            maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center
         )
-        Text(
+        if (language != "te") Text(
             text = pair.en,
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontFamily = DisplayFontFamily,
-                fontWeight = FontWeight.Medium,
-                fontSize = 8.5.sp,
-                lineHeight = 10.sp
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.labelSmall.copy(fontFamily = DisplayFontFamily, fontWeight = FontWeight.Medium, fontSize = 8.5.sp, lineHeight = 10.sp),
+            maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center
         )
     }
 }
@@ -208,6 +171,7 @@ fun BiPairText(
     color: Color = Color.Unspecified,
     textAlign: TextAlign = TextAlign.Start
 ) {
+    val language = LocalAppLanguage.current
     val baseSize = if (style.fontSize.value.isNaN()) 14.sp else style.fontSize
     Column(
         modifier = modifier,
@@ -217,7 +181,7 @@ fun BiPairText(
             else -> Alignment.Start
         }
     ) {
-        Text(
+        if (language != "en") Text(
             text = telugu,
             style = style.copy(fontFamily = TeluguFontFamily),
             color = color,
@@ -225,7 +189,7 @@ fun BiPairText(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
-        Text(
+        if (language != "te") Text(
             text = english,
             style = style.copy(
                 fontFamily = DisplayFontFamily,
