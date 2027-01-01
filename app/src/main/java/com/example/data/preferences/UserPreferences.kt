@@ -58,7 +58,7 @@ class UserPreferences(private val context: Context) {
         UserSettings(
             activeUserId = activeUid,
             themeMode = AppThemeMode.fromKey(prefs[Keys.THEME_MODE]),
-            languageCode = prefs[Keys.LANGUAGE] ?: "bi",
+            languageCode = when (prefs[Keys.LANGUAGE]) { "en" -> "en"; "te" -> "bi"; "bi" -> "bi"; else -> "bi" },
             ambienceMode = AmbienceMode.fromKey(prefs[Keys.AMBIENCE]),
             currencySymbol = prefs[Keys.CURRENCY_SYMBOL] ?: "₹",
             currencyCode = prefs[Keys.CURRENCY_CODE] ?: "INR",
