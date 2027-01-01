@@ -327,16 +327,6 @@ class StockBookViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun resetPin(name: String, newPin: String) {
-        viewModelScope.launch {
-            _authBusy.value = true
-            _authError.value = null
-            repo.resetLocalPin(name, newPin)
-                .onSuccess { _events.tryEmit(biMsg(R.string.msg_pin_reset_success, it.fullName)) }
-                .onFailure { _authError.value = formatErrorPair(it, R.string.msg_continue_failed) }
-            _authBusy.value = false
-        }
-    }
 
     fun switchAccount(userId: String) {
         viewModelScope.launch {
