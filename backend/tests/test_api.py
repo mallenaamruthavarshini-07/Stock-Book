@@ -258,3 +258,27 @@ def test_wrong_pin_rejected_and_rate_limited():
         assert r.status_code == 401
     locked = client.post("/api/v1/auth/login", json={"full_name": name, "pin": "2468", "device_id": "dev-1"})
     assert locked.status_code == 429
+
+
+
+def test_delete_account_requires_auth_and_removes_cloud_user():
+    name = _unique_name("DeleteUser")
+    session = _register(name, "2468", "delete-device")
+    headers = {"Authorization": f"Bearer {session['access_token']}"}
+
+    # Anonymous deletion must never be allowed.
+    anonymous = client.delete("/api/v1/auth/account")
+    assert anonymous.status_code == 401
+
+    # The authenticated owner can permanently delete their own account.
+    deleted = client.delete("/api/v1/auth/account", headers=headers)
+    assert deleted.status_code == 204
+
+    # The deleted account can no longer authenticate or use its access token.
+    me = client.get("/api/v1/me", headers=headers)
+    assert me.status_code == 401
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"full_name": name, "pin": "2468", "device_id": "delete-device"},
+    )
+    assert login.status_code == 401
