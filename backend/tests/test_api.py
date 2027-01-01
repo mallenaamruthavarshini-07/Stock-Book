@@ -4,7 +4,11 @@ import uuid
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.models.db_models import Base, engine
 
+# CI does not run FastAPI lifespan hooks when TestClient is constructed without a context manager.
+# Create the SQLite test schema explicitly before issuing API requests.
+Base.metadata.create_all(bind=engine)
 client = TestClient(app)
 
 
