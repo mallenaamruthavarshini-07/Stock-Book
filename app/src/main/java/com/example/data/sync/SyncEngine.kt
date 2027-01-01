@@ -118,6 +118,17 @@ class SyncEngine(
         }
     }
 
+    suspend fun deleteRemoteAccount(userId: String): Boolean {
+        val serverUrl = prefs.settingsFlow.first().serverBaseUrl
+        val accessToken = tokenVault.getAccessToken(userId)
+        if (serverUrl.isBlank() || accessToken.isNullOrBlank() || !isOnline()) return false
+        val service = ApiClientFactory.create(serverUrl, { accessToken }, deviceId()) ?: return false
+        return runCatching {
+            val response = service.deleteAccount()
+            response.isSuccessful
+        }.getOrDefault(false)
+    }
+
     suspend fun logoutRemote(userId: String) {
         runCatching {
             val serverUrl = prefs.settingsFlow.first().serverBaseUrl

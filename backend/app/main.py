@@ -368,6 +368,22 @@ def change_pin(
     return {"status": "pin_updated"}
 
 
+@app.delete("/api/v1/auth/account", status_code=204)
+def delete_account(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Permanently delete the authenticated account and all user-owned cloud records."""
+    db.execute(
+        AuthRateLimit.__table__.delete().where(
+            AuthRateLimit.username_key == user.username_key
+        )
+    )
+    db.delete(user)
+    db.commit()
+    return Response(status_code=204)
+
+
 @app.get("/api/v1/me")
 def me(user: User = Depends(get_current_user)):
     return {

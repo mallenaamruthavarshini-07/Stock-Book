@@ -39,6 +39,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ui.StockBookViewModel
 import com.example.ui.components.AmbientMagicBackground
 import com.example.ui.components.BiNavLabel
+import com.example.ui.components.LocalAppLanguage
 import com.example.ui.components.SyncVisualState
 import com.example.ui.screens.AlertsScreen
 import com.example.ui.screens.AuthScreen
@@ -99,9 +101,11 @@ class MainActivity : ComponentActivity() {
 
             MyStockBookTheme(
                 themeMode = settings.themeMode,
-                isTelugu = true
+                isTelugu = settings.languageCode != "en"
             ) {
-                StockBookRoot(vm = vm)
+                CompositionLocalProvider(LocalAppLanguage provides settings.languageCode) {
+                    StockBookRoot(vm = vm)
+                }
             }
         }
     }
@@ -226,7 +230,6 @@ private fun StockBookRoot(vm: StockBookViewModel) {
                                 busy = authBusy,
                                 errorPair = authError,
                                 onContinueWithPin = vm::continueWithNameAndPin,
-                                onResetPin = vm::resetPin,
                                 onSelectSavedUser = vm::switchAccount,
                                 onToggleTheme = toggleTheme,
                                 onClearError = vm::clearAuthError
@@ -370,6 +373,7 @@ private fun StockBookRoot(vm: StockBookViewModel) {
                                             pendingCount = pendingCount,
                                             conflictCount = conflicts.size,
                                             onSetTheme = vm::setTheme,
+                                            onSetLanguage = vm::setLanguage,
                                             onSetAmbience = vm::setAmbience,
                                             onSetAutoSync = vm::setAutoSync,
                                             onSaveServerUrl = vm::saveServerUrl,

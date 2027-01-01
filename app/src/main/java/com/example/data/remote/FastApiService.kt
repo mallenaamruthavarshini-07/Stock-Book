@@ -122,6 +122,9 @@ interface FastApiService {
     @POST("api/v1/auth/change-pin")
     suspend fun changePin(@Body body: AuthChangePinRequest): Response<Unit>
 
+    @retrofit2.http.DELETE("api/v1/auth/account")
+    suspend fun deleteAccount(): Response<Unit>
+
     @GET("api/v1/me")
     suspend fun me(): Response<AuthUserDto>
 

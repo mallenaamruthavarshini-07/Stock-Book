@@ -153,19 +153,11 @@ fun SplashIntroScreen(
                     )
                     Spacer(Modifier.height(14.dp))
                     Text(
-                        text = "With lots of love, అమ్మ",
+                        text = "With lots of love",
                         style = MaterialTheme.typography.bodyLarge.copy(
-                            fontFamily = TeluguFontFamily,
                             fontWeight = FontWeight.Medium
                         ),
                         color = if (extras.isDark) BrandLightOrange else extras.darkOrange,
-                        textAlign = TextAlign.Center
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = "With lots of love, Amma",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
                     )
                 }

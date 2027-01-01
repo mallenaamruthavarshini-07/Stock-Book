@@ -327,16 +327,6 @@ class StockBookViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun resetPin(name: String, newPin: String) {
-        viewModelScope.launch {
-            _authBusy.value = true
-            _authError.value = null
-            repo.resetLocalPin(name, newPin)
-                .onSuccess { _events.tryEmit(biMsg(R.string.msg_pin_reset_success, it.fullName)) }
-                .onFailure { _authError.value = formatErrorPair(it, R.string.msg_continue_failed) }
-            _authBusy.value = false
-        }
-    }
 
     fun switchAccount(userId: String) {
         viewModelScope.launch {
@@ -360,7 +350,17 @@ class StockBookViewModel(application: Application) : AndroidViewModel(applicatio
     fun deleteAccount() {
         val uid = activeUser.value?.id ?: return
         viewModelScope.launch {
-            syncEngine.logoutRemote(uid)
+            val cloudConfigured = settings.value.serverBaseUrl.isNotBlank()
+            if (cloudConfigured && syncEngine.isOnline()) {
+                val deletedRemotely = syncEngine.deleteRemoteAccount(uid)
+                if (!deletedRemotely) {
+                    _authError.value = biPair(R.string.msg_continue_failed)
+                    return@launch
+                }
+            } else if (cloudConfigured) {
+                _authError.value = biPair(R.string.msg_continue_failed)
+                return@launch
+            }
             repo.deleteLocalAccount(uid)
             _events.tryEmit(biMsg(R.string.msg_account_deleted))
         }
@@ -369,6 +369,7 @@ class StockBookViewModel(application: Application) : AndroidViewModel(applicatio
     // ─── Settings Actions ───
 
     fun setTheme(mode: AppThemeMode) { viewModelScope.launch { prefs.setThemeMode(mode) } }
+    fun setLanguage(code: String) { if (code in setOf("te", "en", "bi")) viewModelScope.launch { prefs.setLanguage(code) } }
     fun setAmbience(mode: AmbienceMode) { viewModelScope.launch { prefs.setAmbienceMode(mode) } }
     fun setAutoSync(enabled: Boolean) { viewModelScope.launch { prefs.setAutoSync(enabled) } }
 

@@ -54,6 +54,7 @@
     <!-- Auth (Name + Personal PIN only) -->
     <string name="auth_your_name">Your Name</string>
     <string name="auth_personal_pin">Personal PIN</string>
+    <string name="auth_pin_warning_confirm">I understand</string>
     <string name="auth_forgot_pin">Forgot PIN?</string>
     <string name="auth_reset_pin_title">Reset Personal PIN</string>
     <string name="auth_reset_pin_body">Enter your saved name and choose a new 4–8 digit PIN.</string>
@@ -214,6 +215,7 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_appearance">Appearance &amp; Animations</string>
+    <string name="settings_language">App language</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
