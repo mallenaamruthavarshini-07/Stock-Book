@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity() {
 
             MyStockBookTheme(
                 themeMode = settings.themeMode,
-                isTelugu = true
+                isTelugu = settings.languageCode != "en"
             ) {
                 CompositionLocalProvider(LocalAppLanguage provides settings.languageCode) {
                     StockBookRoot(vm = vm)
