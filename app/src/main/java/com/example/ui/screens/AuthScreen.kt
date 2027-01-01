@@ -453,7 +453,7 @@ fun AuthScreen(
             }
         )
     }
-}}
+}
 
 @Composable
 private fun SequentialWelcomeWord(
