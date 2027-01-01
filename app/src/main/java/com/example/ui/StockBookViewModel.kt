@@ -360,7 +360,17 @@ class StockBookViewModel(application: Application) : AndroidViewModel(applicatio
     fun deleteAccount() {
         val uid = activeUser.value?.id ?: return
         viewModelScope.launch {
-            syncEngine.logoutRemote(uid)
+            val cloudConfigured = settings.value.serverBaseUrl.isNotBlank()
+            if (cloudConfigured && syncEngine.isOnline()) {
+                val deletedRemotely = syncEngine.deleteRemoteAccount(uid)
+                if (!deletedRemotely) {
+                    _authError.value = biPair(R.string.msg_continue_failed)
+                    return@launch
+                }
+            } else if (cloudConfigured) {
+                _authError.value = biPair(R.string.msg_continue_failed)
+                return@launch
+            }
             repo.deleteLocalAccount(uid)
             _events.tryEmit(biMsg(R.string.msg_account_deleted))
         }
