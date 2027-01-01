@@ -230,7 +230,6 @@ private fun StockBookRoot(vm: StockBookViewModel) {
                                 busy = authBusy,
                                 errorPair = authError,
                                 onContinueWithPin = vm::continueWithNameAndPin,
-                                onResetPin = vm::resetPin,
                                 onSelectSavedUser = vm::switchAccount,
                                 onToggleTheme = toggleTheme,
                                 onClearError = vm::clearAuthError
