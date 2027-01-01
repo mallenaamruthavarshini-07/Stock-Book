@@ -214,6 +214,7 @@
     <!-- Settings -->
     <string name="settings_title">సెట్టింగులు</string>
     <string name="settings_appearance">రూపం &amp; యానిమేషన్లు</string>
+    <string name="settings_language">యాప్ భాష</string>
     <string name="settings_theme">థీమ్</string>
     <string name="theme_light">లైట్</string>
     <string name="theme_dark">డార్క్</string>
