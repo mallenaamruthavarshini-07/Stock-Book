@@ -54,6 +54,7 @@
     <!-- Auth (Name + Personal PIN only) -->
     <string name="auth_your_name">మీ పేరు</string>
     <string name="auth_personal_pin">వ్యక్తిగత పిన్</string>
+    <string name="auth_pin_warning_confirm">అర్థమైంది</string>
     <string name="auth_forgot_pin">పిన్ మర్చిపోయారా?</string>
     <string name="auth_reset_pin_title">వ్యక్తిగత పిన్ మార్చండి</string>
     <string name="auth_reset_pin_body">మీ పేరు నమోదు చేసి కొత్త 4–8 అంకెల పిన్ సెట్ చేయండి.</string>
