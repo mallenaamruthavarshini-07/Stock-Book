@@ -379,6 +379,7 @@ class StockBookViewModel(application: Application) : AndroidViewModel(applicatio
     // ─── Settings Actions ───
 
     fun setTheme(mode: AppThemeMode) { viewModelScope.launch { prefs.setThemeMode(mode) } }
+    fun setLanguage(code: String) { if (code in setOf("te", "en", "bi")) viewModelScope.launch { prefs.setLanguage(code) } }
     fun setAmbience(mode: AmbienceMode) { viewModelScope.launch { prefs.setAmbienceMode(mode) } }
     fun setAutoSync(enabled: Boolean) { viewModelScope.launch { prefs.setAutoSync(enabled) } }
 
