@@ -88,25 +88,6 @@ class StockBookRepository(
         created
     }
 
-    suspend fun resetLocalPin(name: String, newPin: String): Result<UserEntity> = runCatching {
-        val cleanName = name.trim()
-        val cleanPin = newPin.trim()
-        if (cleanName.length < 2) throw LocalizedMessageException(R.string.err_name_required)
-        if (cleanPin.length < 4 || !cleanPin.all { it.isDigit() }) throw LocalizedMessageException(R.string.err_pin_invalid)
-
-        val existing = db.userDao().getByEmail(buildLocalEmail(cleanName))
-            ?: throw LocalizedMessageException(R.string.err_profile_not_found)
-        val salt = PasswordHasher.generateSalt()
-        val hash = PasswordHasher.hashPassword(cleanPin, salt)
-        val updated = existing.copy(
-            passwordSalt = salt,
-            passwordHash = hash,
-            updatedAt = System.currentTimeMillis()
-        )
-        db.userDao().upsert(updated)
-        updated
-    }
-
     private fun buildLocalEmail(name: String): String {
         val slug = name.trim().lowercase()
             .replace(Regex("[^a-z0-9\\u0C00-\\u0C7F]+"), ".")
